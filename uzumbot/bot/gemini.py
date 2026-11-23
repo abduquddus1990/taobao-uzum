@@ -46,6 +46,35 @@ PHOTO_PROMPT = (
     "o'qib bo'lmasa '[o'qilmadi]' de.\n"
 )
 
+PROMO_PROMPT = (
+    "Sen Uzum Market uchun kuchli marketolog va dizayn-kopirayterisan. Rasmda Taobao/1688 tovari "
+    "(xitoycha yozuvlar bo'lishi mumkin — ularni o'qib, faktlarni ol). Pastda sotuvchining izohi bor.\n"
+    "Vazifa: xaridorni to'xtatib, sotib olishga undaydigan infografika matni va kartochka matnini tayyorla.\n"
+    "FAQAT bitta JSON obyekt qaytar, boshqa hech narsa yozma:\n"
+    '{"headline": "rasm tepasidagi asosiy foyda, o\'zbekcha, 32 belgigacha (masalan: Quyosh va yomg\'irdan '
+    'himoya)",\n'
+    ' "benefits": [{"title": "afzallik, 22 belgigacha", "text": "izoh, 45 belgigacha"}],  // 4 ta\n'
+    ' "specs": [["Material", "..."], ["O\'lcham", "..."]],  // 4–7 ta, faqat ma\'lum faktlar\n'
+    ' "banner_cta": "e\'lon uchun chaqiriq, 26 belgigacha (masalan: Uzum\'da buyurtma bering)",\n'
+    ' "title_uz": "Uzum sarlavhasi, 90 belgigacha: tovar turi + asosiy xususiyat + kalit so\'z",\n'
+    ' "title_ru": "o\'sha sarlavha ruscha",\n'
+    ' "desc_uz": "tavsif 500–800 belgi: muammo -> yechim, 3–4 foyda, kimga mos, komplekt",\n'
+    ' "desc_ru": "o\'sha tavsif ruscha",\n'
+    ' "audience": "kimga mos, 1 gap",\n'
+    ' "keywords": ["10–15 ta qidiruv so\'zi, o\'zbek va rus aralash"],\n'
+    ' "check": ["rasmdan aniq bilib bo\'lmagan, sotuvchidan so\'rash kerak bo\'lgan faktlar"]}\n'
+    "Qoidalar:\n"
+    "- O'zbekcha — lotin yozuvida, tabiiy, jonli, qisqa. Foydani xaridor tilida yoz (\"qo'lni charchatmaydi\", "
+    "\"sumkaga sig'adi\"), quruq texnik ro'yxat emas.\n"
+    "- Faqat rasmda yoki izohda bor faktlar. Ishonchsiz raqamni yozma — 'check' ga qo'sh, specs'da "
+    "\"[TEKSHIRING]\" deb qoldir.\n"
+    "- HAR BIR raqam, foiz, o'lcham va sertifikat (\"99%\", \"10 yil\", \"UPF 50+\", \"suv o'tkazmaydi IPX7\") "
+    "faqat rasmda yoki izohda aynan yozilgan bo'lsa ishlatiladi. O'zingdan foiz yoki raqam qo'shma.\n"
+    "- Rasm matnlarida narx, chegirma, telefon, link, \"eng yaxshi\", \"№1\", \"original\", "
+    "\"распродажа\" kabi isbotsiz yoki taqiqlangan so'zlar bo'lmasin.\n"
+    "\nSotuvchi izohi:\n"
+)
+
 MARKET_PROMPT = (
     "Bu Uzum Market (uzum.uz) ilovasi yoki saytidagi qidiruv natijalari / tovar sahifasi skrinshoti. "
     "Rasmda ko'ringan HAR BIR tovar kartochkasini o'qi va FAQAT JSON massiv qaytar, boshqa hech narsa "
@@ -137,6 +166,10 @@ class GeminiClient:
     async def translate_photo(self, image: bytes, caption: str = "") -> str:
         extra = f"\nFoydalanuvchi izohi: {caption}\n" if caption else ""
         return await self.ask(PHOTO_PROMPT + extra, image=image)
+
+    async def promo_info(self, image: bytes, hint: str = "") -> str:
+        """Tovar rasmidan reklama kartochkalari va Uzum matni uchun JSON."""
+        return await self.ask(PROMO_PROMPT + (hint.strip() or "(izoh yo'q)"), image=image, mime="image/jpeg")
 
     async def card_text(self, info: str) -> str:
         return await self.ask(CARD_PROMPT + info)

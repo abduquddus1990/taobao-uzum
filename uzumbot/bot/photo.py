@@ -50,6 +50,7 @@ class CardResult:
     png: Optional[bytes]       # shaffof fonli tovar (fon olingan bo'lsa)
     bg_removed: bool
     src_size: tuple[int, int]
+    cut: Optional[Image.Image] = None   # kesilgan tovar (RGBA) — reklama kartochkalari uchun
 
 
 def _fit(obj: Image.Image, size: tuple[int, int], padding: float) -> tuple[Image.Image, tuple[int, int]]:
@@ -95,4 +96,4 @@ def make_card(data: bytes, remove_bg: bool = True, size: tuple[int, int] = CARD_
         buf = io.BytesIO()
         obj.save(buf, "PNG", optimize=True)
         png = buf.getvalue()
-    return CardResult(out.getvalue(), png, bg_removed, src.size)
+    return CardResult(out.getvalue(), png, bg_removed, src.size, obj)
