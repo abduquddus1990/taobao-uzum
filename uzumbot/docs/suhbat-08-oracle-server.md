@@ -22,11 +22,15 @@ nginx: `/etc/nginx/sites-available/{uzumbot,choyxona}` (choyxona — WebSocket b
 - choyxona: `server/.env` (MINI_APP_URL=https://choyxona.duckdns.org), `server/data/users.json`.
 - Windows'dagi "UzumBot" vazifasi to'xtatildi; o'chirish (Disable) admin huquqini talab qiladi.
 
-## Qolgan ish
-1. Oracle Security List: ingress TCP 80 va 443, manba 0.0.0.0/0. Hozir tashqaridan yopiq.
-2. Keyin: `bash ~/taobao-uzum/uzumbot/server/linux/enable-ssl.sh` — Let's Encrypt ikkala domenga,
-   uzumbot Mini App -> https://uzumbot.duckdns.org (TUNNEL=none).
-3. Choyxona Mini App SSL'gacha ochilmaydi (menyu allaqachon https domenga ulangan).
+## SSL va 3-bot (o'sha kuni)
+- Security List'da 80/443 ochildi -> `enable-ssl.sh` uchala domenga Let's Encrypt oldi
+  (http -> https 301, certbot.timer avtomatik yangilaydi). uzumbot: WEBAPP_URL=https://uzumbot.duckdns.org,
+  TUNNEL=none; menyu tugmasi ikkala admin chatida shu manzilga.
+- **Gamebozor** (@Akkbozorbot) qo'shildi: `~/gamebozor`, port 127.0.0.1:8080, `gamebozor.service`
+  (`MemoryMax=200M`), cron zaxira 04:00, yangilash `bash ~/gamebozor/deploy/update.sh`.
+  Tafsilot gamebozor repo: `docs/suhbat-08-oracle-server.md`.
+- Serverdagi repolarda `core.fileMode=false` (chmod +x pull'ni to'smasin).
+- `update.sh`: `uzum_tariffs.json` ni pull'dan oldin repodagi holatiga qaytaradi (bot 60 s da yangilaydi).
 
 ## Yangilash
 - uzumbot: `bash ~/taobao-uzum/uzumbot/server/linux/update.sh` (pull + pip + test + restart).
