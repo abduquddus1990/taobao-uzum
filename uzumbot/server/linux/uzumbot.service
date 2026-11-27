@@ -1,0 +1,18 @@
+# Uzumbot — Linux server (Oracle Ubuntu) uchun systemd xizmati.
+# O'rnatish:  sudo cp server/linux/uzumbot.service /etc/systemd/system/ && sudo systemctl enable --now uzumbot
+# Log:        journalctl -u uzumbot -f
+[Unit]
+Description=Uzumbot (Taobao -> Uzum Telegram bot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/taobao-uzum/uzumbot
+ExecStart=/home/ubuntu/taobao-uzum/uzumbot/.venv/bin/python run.py
+Environment=PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
