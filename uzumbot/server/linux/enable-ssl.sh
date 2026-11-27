@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Oracle Security List'da 80 va 443 ochilgandan keyin BIR MARTA ishga tushiring:
 #   bash ~/taobao-uzum/uzumbot/server/linux/enable-ssl.sh
-# Natija: https://uzumbot.duckdns.org va https://choyxona.duckdns.org (Let's Encrypt, avtomatik yangilanadi),
+# Natija: https://uzumbot, choyxona va gamebozor.duckdns.org (Let's Encrypt, avtomatik yangilanadi),
 # uzumbot Mini App'i vaqtinchalik cloudflared o'rniga doimiy domenga o'tadi.
 set -euo pipefail
-DOMAINS=(uzumbot.duckdns.org choyxona.duckdns.org)
+DOMAINS=(uzumbot.duckdns.org choyxona.duckdns.org gamebozor.duckdns.org)
 ENV=~/taobao-uzum/uzumbot/.env
 
 for d in "${DOMAINS[@]}"; do
@@ -20,7 +20,7 @@ done
 
 # uzumbot: doimiy HTTPS manzil, tunnel kerak emas
 sed -i -E 's#^WEBAPP_URL=.*#WEBAPP_URL=https://uzumbot.duckdns.org#; s#^TUNNEL=.*#TUNNEL=none#' "$ENV"
-sudo systemctl restart uzumbot choyxona
+sudo systemctl restart uzumbot choyxona gamebozor
 sleep 8
 for d in "${DOMAINS[@]}"; do
   printf '%s -> ' "https://$d"; curl -s -o /dev/null -w "HTTP %{http_code}\n" --max-time 15 "https://$d/"
